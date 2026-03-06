@@ -15,7 +15,7 @@ import {
   IconLock,
   IconUnlock,
 } from "@douyinfe/semi-icons";
-import { Popover, Tag, Button, SideSheet } from "@douyinfe/semi-ui";
+import { Popover, Tag, Button, SideSheet, Dropdown } from "@douyinfe/semi-ui";
 import { useLayout, useSettings, useDiagram, useSelect } from "../../hooks";
 import TableInfo from "../EditorSidePanel/TablesTab/TableInfo";
 import { useTranslation } from "react-i18next";
@@ -34,7 +34,8 @@ export default function Table({
   const [hoveredField, setHoveredField] = useState(null);
   const { database } = useDiagram();
   const { layout } = useLayout();
-  const { deleteTable, deleteField, updateTable } = useDiagram();
+  const { deleteTable, deleteAllFields, deleteField, updateTable } =
+    useDiagram();
   const { settings } = useSettings();
   const { t } = useTranslation();
   const {
@@ -242,16 +243,45 @@ export default function Table({
                             </div>
                           )}
                         </div>
-                        <Button
-                          icon={<IconDeleteStroked />}
-                          type="danger"
-                          block
-                          style={{ marginTop: "8px" }}
-                          onClick={() => deleteTable(tableData.id)}
-                          disabled={layout.readOnly}
+                        <Dropdown
+                          trigger="click"
+                          position="top"
+                          render={
+                            <Dropdown.Menu>
+                              <Dropdown.Item
+                                type="danger"
+                                icon={<IconMinus />}
+                                onClick={() => deleteAllFields(tableData.id)}
+                                disabled={
+                                  layout.readOnly ||
+                                  tableData.fields.length === 0
+                                }
+                              >
+                                {t("delete_all_fields")}
+                              </Dropdown.Item>
+                              <Dropdown.Item
+                                type="danger"
+                                icon={<IconDeleteStroked />}
+                                onClick={() => deleteTable(tableData.id)}
+                                disabled={layout.readOnly}
+                              >
+                                {t("delete_table", {
+                                  tableName: tableData.name,
+                                })}
+                              </Dropdown.Item>
+                            </Dropdown.Menu>
+                          }
                         >
-                          {t("delete")}
-                        </Button>
+                          <Button
+                            icon={<IconDeleteStroked />}
+                            type="danger"
+                            block
+                            style={{ marginTop: "8px" }}
+                            disabled={layout.readOnly}
+                          >
+                            {t("delete")}
+                          </Button>
+                        </Dropdown>
                       </div>
                     }
                     position="rightTop"

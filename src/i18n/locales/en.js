@@ -209,6 +209,8 @@ const en = {
     delete_note: "Delete note {{noteTitle}}",
     edit_table: "{{extra}} Edit table {{tableName}}",
     delete_table: "Delete table {{tableName}}",
+    delete_all_fields: "Delete all fields",
+    all_fields_deleted: "All fields deleted",
     edit_type: "{{extra}} Edit type {{typeName}}",
     delete_type: "Delete type {{typeName}}",
     add_relationship: "Add relationship",
