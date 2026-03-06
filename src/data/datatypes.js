@@ -19,6 +19,8 @@ const intRegex = /^-?\d*$/;
 const doubleRegex = /^-?\d*.?\d+$/;
 const binaryRegex = /^[01]+$/;
 
+export const MYPRIMETYPE_VALUES = ["2", "3", "5", "7", "11", "13", "17", "19", "23", "29", "31"];
+
 /* eslint-disable no-unused-vars */
 const defaultTypesBase = {
   INT: {
@@ -345,6 +347,17 @@ const defaultTypesBase = {
     isSized: false,
     hasPrecision: false,
     noDefault: true,
+  },
+  MYPRIMETYPE: {
+    type: "MYPRIMETYPE",
+    color: intColor,
+    checkDefault: (field) => {
+      return MYPRIMETYPE_VALUES.includes(String(field.default));
+    },
+    hasCheck: true,
+    isSized: false,
+    hasPrecision: false,
+    hasQuotes: false,
   },
 };
 
